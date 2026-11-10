@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { CASE_STUDIES, getCaseStudy } from '@/lib/caseStudies'
+import DinnerMatchDemo from '@/components/DinnerMatchDemo'
 
 type Params = { params: Promise<{ slug: string }> }
 
@@ -101,6 +102,8 @@ export default async function CaseStudyPage({ params }: Params) {
           </article>
         </div>
       </div>
+
+      {study.slug === 'dinner-match-lab' && <DinnerMatchDemo />}
 
       {others.length > 0 && (
         <div className="space-y-4">
