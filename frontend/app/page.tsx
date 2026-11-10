@@ -113,7 +113,7 @@ export default function Home() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              Open to work
+              Open to Senior Data, Data Platform, AI &amp; Applied AI Engineer roles
             </span>
             <span className="inline-flex items-center gap-1">
               <MapPin strokeWidth={1.5} size={16} aria-hidden="true" />

@@ -11,14 +11,16 @@ type FeaturedApp = {
   intro: string
   liveUrl: string
   tags: string[]
+  caseStudySlug?: string
 }
 
 const FEATURED_APPS: FeaturedApp[] = [
   {
     title: 'Dinner Match Lab',
-    intro: 'Recipe recommendations tailored to what you have and what you like. Discover meals that match your ingredients and dietary preferences.',
+    intro: 'A meal recommendation app I built and run end to end. You swipe on recipes, and a hybrid reranker (rules plus a scikit-learn model trained on your swipes) builds a fresh personalized top 10 every day, on web and mobile.',
     liveUrl: 'https://www.dinnermatchlab.com/',
-    tags: ['Recipes', 'Recommendations', 'Web App'],
+    tags: ['Recommender system', 'scikit-learn', 'FastAPI', 'Next.js', 'Mobile'],
+    caseStudySlug: 'dinner-match-lab',
   },
   {
     title: 'Moriarty AI: Fraudster Interview Trainer',
@@ -219,6 +221,14 @@ export default function Projects() {
               <p className="text-cobalt/80 mt-3 leading-relaxed">
                 {app.intro}
               </p>
+              {app.caseStudySlug && (
+                <Link
+                  href={`/work/${app.caseStudySlug}`}
+                  className="mt-3 text-rust hover:text-rust-deep font-medium inline-flex items-center gap-1 transition-colors"
+                >
+                  Read the case study <ArrowRight strokeWidth={1.5} size={16} />
+                </Link>
+              )}
               <div className="mt-4 flex flex-wrap gap-2">
                 {app.tags.map(t => (
                   <span key={t} className="px-2.5 py-1 rounded-full bg-panel text-cobalt/70 text-xs">

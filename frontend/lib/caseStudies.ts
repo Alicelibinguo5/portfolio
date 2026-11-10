@@ -15,6 +15,7 @@ export type CaseStudy = {
   approach: string[]
   results: string[]
   stack: string[]
+  liveUrl?: string
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -99,6 +100,37 @@ export const CASE_STUDIES: CaseStudy[] = [
       'The agent’s answers are checked by evals, not taken on trust.',
     ],
     stack: ['MCP servers', 'LLM agent', 'LLM eval framework', 'Python', 'Full-stack web app', 'Snowflake', 'Apache Iceberg'],
+  },
+  {
+    slug: 'dinner-match-lab',
+    company: 'Dinner Match Lab',
+    role: 'Founder and sole engineer',
+    period: '2026 – present',
+    title: 'A meal recommendation app that learns your taste from every swipe',
+    tagline:
+      'I designed, built, and run Dinner Match Lab end to end: swipe-based recipe picks, a learned reranker, daily personalized top 10s, and the data pipelines behind them, on web and mobile.',
+    metrics: [
+      { value: 'Top 10', label: 'Personalized picks per user, daily' },
+      { value: 'Web + mobile', label: 'Next.js and Expo apps' },
+      { value: '180+', label: 'Backend tests' },
+    ],
+    problem:
+      'Deciding what to cook is a small decision that eats a surprising amount of time every day. Recipe sites give you endless lists; I wanted an app that gets to a good answer in a few swipes and gets better the more you use it.',
+    approach: [
+      'Built a swipe interface where every like, dislike, save, and cook is logged as an event that feeds the recommender.',
+      'Designed a hybrid reranker: rule-based scoring for taste profile, cuisine, weekday, and holiday context, plus a scikit-learn model trained on each user’s recent interactions.',
+      'Generate a deterministic top 10 for each user every day, and keep anything recently seen or disliked out for 7 days.',
+      'Built ingestion pipelines that pull recipes and nutrition data from several sources, with parsing and data-quality fixes for ingredients, plurals, and fractions.',
+      'Ran it as a product: FastAPI and Postgres backend with Redis caching and scheduled jobs, daily email picks, a Next.js web app, and an Expo mobile app.',
+      'Replaced a paywall with optional Stripe donations to keep the core experience free.',
+    ],
+    results: [
+      'Live at dinnermatchlab.com, with a fresh personalized deck every day.',
+      'Recommendations adapt to each user’s swipes instead of a one-size-fits-all list.',
+      'Recommendation logic is covered by unit and regression tests, so ranking changes ship safely.',
+    ],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'scikit-learn', 'Next.js', 'React', 'TypeScript', 'Expo / React Native', 'Stripe', 'LangChain + Gemini'],
+    liveUrl: 'https://www.dinnermatchlab.com/',
   },
 ]
 

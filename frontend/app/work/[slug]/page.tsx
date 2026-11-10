@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { CASE_STUDIES, getCaseStudy } from '@/lib/caseStudies'
 
 type Params = { params: Promise<{ slug: string }> }
@@ -43,6 +43,17 @@ export default async function CaseStudyPage({ params }: Params) {
         </h1>
         <p className="text-lg md:text-xl text-cobalt/80 max-w-3xl leading-relaxed">{study.tagline}</p>
         <p className="text-sm text-cobalt/60">{study.role}</p>
+        {study.liveUrl && (
+          <a
+            href={study.liveUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-primary inline-flex items-center gap-2"
+          >
+            Visit the live app
+            <ExternalLink strokeWidth={1.5} size={18} />
+          </a>
+        )}
       </div>
 
       <div className="impact-strip animate-fade-up [animation-delay:100ms]">
