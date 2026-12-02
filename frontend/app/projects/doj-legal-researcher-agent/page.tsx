@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'DOJ Legal Researcher Agent',
+  title: 'DOJ Legal Researcher',
   description:
     'Multi-agent system to analyze DOJ press releases and categorize fraud and money-laundering cases. LangGraph, FastAPI, Langfuse, React. Project by Libin Guo.',
 }
@@ -24,7 +24,7 @@ export default function ProjectDojLegalResearcherAgent() {
             rel="noreferrer"
             className="hover:text-rust-deep transition-colors inline-flex items-center gap-2"
           >
-            doj-legal-researcher-agent
+            DOJ Legal Researcher
             <ExternalLink strokeWidth={1.5} size={20} />
           </a>
         </h1>

@@ -8,7 +8,10 @@ export type CaseStudy = {
   company: string
   role: string
   period: string
+  // Short name (1-3 words) shown as the heading.
   title: string
+  // Descriptive one-liner shown under the heading on the case-study page.
+  subtitle?: string
   tagline: string
   metrics: { value: string; label: string }[]
   problem: string
@@ -16,6 +19,13 @@ export type CaseStudy = {
   results: string[]
   stack: string[]
   liveUrl?: string
+  liveLabel?: string
+  // Side projects are linked from Featured apps, not listed under Production projects.
+  sideProject?: boolean
+  approachHeading?: string
+  resultsHeading?: string
+  // Extra sections rendered after the main grid.
+  sections?: { heading: string; items: string[] }[]
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -24,7 +34,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     company: 'Reka AI',
     role: 'Member of Technical Staff, Data Platform',
     period: '2026',
-    title: 'Video training-data pipelines for world models',
+    title: 'Video Data Pipelines',
+    subtitle: 'Video training-data pipelines for world models',
     tagline:
       'I build the Ray and PySpark pipelines that turn raw video into clean training data for pretraining, SFT, and distillation.',
     metrics: [
@@ -53,7 +64,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     company: 'Apple',
     role: 'Senior Software Engineer, Data Platform',
     period: '2021 – 2026',
-    title: 'Scaling a microservice application to run 2,000+ Spark jobs daily on a 20 PB Iceberg lakehouse',
+    title: 'Lakehouse Spark Platform',
+    subtitle: 'Scaling a microservice application to run 2,000+ Spark jobs daily on a 20 PB Iceberg lakehouse',
     tagline:
       'I scaled the service that launches 2,000+ Spark jobs a day on our lakehouse, then tuned Spark to make those jobs faster and cheaper.',
     metrics: [
@@ -80,7 +92,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     company: 'Apple',
     role: 'Senior Software Engineer, Data Platform',
     period: '2021 – 2026',
-    title: 'An agentic AI application that assesses and migrates lakehouse jobs through a conversational interface',
+    title: 'Lakehouse Migration Agent',
+    subtitle: 'An agentic AI application that assesses and migrates lakehouse jobs through a conversational interface',
     tagline:
       'MCP servers and a chat interface so teams can assess and migrate Snowflake ingestion jobs to the lakehouse by talking to an agent, plus evals so I could trust what it said.',
     metrics: [
@@ -106,7 +119,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     company: 'Dinner Match Lab',
     role: 'Founder and sole engineer',
     period: '2026 – present',
-    title: 'A meal recommendation app that learns your taste from every swipe',
+    title: 'Dinner Match Lab',
+    subtitle: 'A meal recommendation app that learns your taste from every swipe',
     tagline:
       'I designed, built, and run Dinner Match Lab end to end: swipe-based recipe picks, a learned reranker, daily personalized top 10s, and the data pipelines behind them, on web and mobile.',
     metrics: [
@@ -131,6 +145,68 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'scikit-learn', 'Next.js', 'React', 'TypeScript', 'Expo / React Native', 'Stripe', 'LangChain + Gemini'],
     liveUrl: 'https://www.dinnermatchlab.com/',
+  },
+  {
+    // Facts checked against the Moriarty repo (backend/main.py, services/agent.py,
+    // services/stress.py, evaluation/, baseline.csv, eval_after_fix.json).
+    slug: 'moriarty-ai',
+    company: 'Moriarty AI',
+    role: 'Solo builder · beta',
+    period: '2026',
+    title: 'Moriarty AI',
+    subtitle: 'An LLM agent that plays an evasive fraud suspect so examiners can practice interviews',
+    tagline:
+      'A beta I built and run on my own: fraud examiners interview an AI suspect who lies, deflects, and can walk out, then get scored feedback on their questioning.',
+    metrics: [
+      { value: '0.55 → 1.0', label: 'Eval score after one prompt fix' },
+      { value: '36', label: 'Hand-written eval turns' },
+      { value: '6 + 1', label: 'Suspect personas (plus a generic one)' },
+    ],
+    problem:
+      'Fraud examiners mostly learn to interview on real cases, where a bad question can cost you the admission. Role-play with a colleague helps, but the colleague knows the answers and gets tired. I wanted a practice partner that stays in character, sticks to the facts of its case, and does not confess just because the examiner asks nicely.',
+    approachHeading: 'How the agent loop works',
+    approach: [
+      'Each persona is a JSON scenario: backstory, the facts the suspect knows, what they will admit, what they deny, how they rationalize, and an opening line. The six cases are a bank teller, a senior accountant, a procurement manager, a clinical operations lead, a field service coordinator, and a department manager, plus a generic mastermind.',
+      'On every turn the backend rebuilds the system prompt from that scenario, adds a few lines from the examiner’s last practice session, and sends it with the last 8 turns of the conversation.',
+      'One LangChain call per turn. It uses Kimi K2 (Moonshot) when a Moonshot key is configured and Gemini 2.5 Flash otherwise, and retries rate-limit errors with exponential backoff.',
+      'The model has no tools to call. The backend gathers everything the suspect needs before the call, so each turn is one predictable request.',
+      'If the reply says something like “I want a lawyer,” the backend marks the interview as ended by the suspect and stops accepting messages.',
+      'When the examiner ends the interview, a second LLM pass reads the trimmed transcript and returns JSON scores for rapport, question technique, deception detection, and topic coverage, plus tips. The backend clamps the scores and falls back to a safe default if the JSON does not parse.',
+      'I also built a stress model (0–100, calm to breaking) that raises pressure when the examiner cites evidence or catches a contradiction. It is tested but not yet wired into live turns, so the diagram shows it dashed.',
+    ],
+    resultsHeading: 'Evals',
+    results: [
+      'A DSPy harness runs the same reply function the app uses against 36 hand-written conversation turns across all 7 personas.',
+      'Rule checks fail a reply outright if it contains a confession phrase or misses the scripted opening line. An LLM judge then scores consistency with the case facts and with the persona’s tone.',
+      'The first run scored 0.55; three turns came back with no reply at all. After a prompt fix, the same set scored 1.0.',
+      'A perfect score on 36 turns mostly tells me the set is now too easy. Harder, adversarial turns are the next step.',
+    ],
+    sections: [
+      {
+        heading: 'Guardrails',
+        items: [
+          'Sign-in (JWT) is required to start an interview, so every transcript belongs to a user.',
+          'Free-tier limits per user: 3 interviews and 2 feedback reports a day, 10 messages per 10 minutes, and a 50,000-token daily budget checked before each model call.',
+          'Hard caps: 2,000 characters per message, 10 exchanges per interview, 400 output tokens per reply and 800 for feedback.',
+          'Feedback input is bounded to the last 30 turns and 8,000 characters, with older turns summarized.',
+          'The prompt keeps the suspect in character, tells it not to say it is an AI, and spells out what it may admit and what it must deny.',
+          'A hardening change in review requires sign-in for voice transcription and refuses to start in production without a real JWT secret.',
+        ],
+      },
+      {
+        heading: 'What I’d do differently',
+        items: [
+          'Build the eval set before the first prompt. I wrote it afterwards, so the first baseline only told me what was already broken.',
+          'Add tracing from day one. Without per-turn traces of prompt, model, latency, and tokens, debugging an odd reply meant reproducing it by hand.',
+          'Finish one feature end to end before starting the next. The stress model and its UI both exist, but the live loop does not call it yet.',
+          'Keep rate limits and token budgets in Postgres or Redis. They live in process memory today, so they reset on every deploy.',
+        ],
+      },
+    ],
+    stack: ['Python', 'FastAPI', 'LangChain', 'Kimi K2 (Moonshot)', 'Gemini 2.5 Flash', 'OpenAI Whisper', 'DSPy', 'PostgreSQL', 'Next.js', 'TypeScript', 'Vercel', 'Railway'],
+    liveUrl: 'https://moriartyai.co/',
+    liveLabel: 'Visit moriartyai.co',
+    sideProject: true,
   },
 ]
 

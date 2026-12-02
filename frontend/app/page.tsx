@@ -223,7 +223,7 @@ export default function Home() {
           </Link>
         </div>
         <ul className="divide-y divide-line/80 border-y border-line/80">
-          {CASE_STUDIES.map((c) => (
+          {CASE_STUDIES.filter((c) => !c.sideProject).map((c) => (
             <li key={c.slug}>
               <Link href={`/work/${c.slug}`} className="group grid md:grid-cols-[10rem,1fr,auto] gap-2 md:gap-8 py-6 items-baseline">
                 <span className="text-sm text-cobalt/60">{c.company} · {c.period}</span>

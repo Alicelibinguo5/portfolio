@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { CASE_STUDIES, getCaseStudy } from '@/lib/caseStudies'
 import DinnerMatchDemo from '@/components/DinnerMatchDemo'
+import MoriartyArchitecture from '@/components/MoriartyArchitecture'
 
 type Params = { params: Promise<{ slug: string }> }
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getCaseStudy((await params).slug)
   if (!study) return {}
   return {
-    title: study.title,
+    title: study.subtitle ? `${study.title}: ${study.subtitle}` : study.title,
     description: `${study.tagline} Project by Libin Guo (${study.company}).`,
   }
 }
@@ -42,6 +43,9 @@ export default async function CaseStudyPage({ params }: Params) {
         <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-cobalt leading-[1.1]">
           {study.title}
         </h1>
+        {study.subtitle && (
+          <p className="font-display text-2xl md:text-3xl text-cobalt/90 max-w-3xl leading-snug">{study.subtitle}</p>
+        )}
         <p className="text-lg md:text-xl text-cobalt/80 max-w-3xl leading-relaxed">{study.tagline}</p>
         <p className="text-sm text-cobalt/60">{study.role}</p>
         {study.liveUrl && (
@@ -51,7 +55,7 @@ export default async function CaseStudyPage({ params }: Params) {
             rel="noreferrer noopener"
             className="btn-primary inline-flex items-center gap-2"
           >
-            Visit the live app
+            {study.liveLabel ?? 'Visit the live app'}
             <ExternalLink strokeWidth={1.5} size={18} />
           </a>
         )}
@@ -66,6 +70,16 @@ export default async function CaseStudyPage({ params }: Params) {
         ))}
       </div>
 
+      {study.slug === 'moriarty-ai' && (
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <p className="eyebrow">Architecture</p>
+            <h2 className="font-display text-3xl font-semibold text-cobalt">How one interview turn flows</h2>
+          </div>
+          <MoriartyArchitecture />
+        </div>
+      )}
+
       <div className="grid lg:grid-cols-[1.1fr,0.9fr] gap-8">
         <div className="space-y-8">
           <article className="card">
@@ -73,7 +87,7 @@ export default async function CaseStudyPage({ params }: Params) {
             <p className="text-cobalt/80 text-lg leading-relaxed">{study.problem}</p>
           </article>
           <article className="card">
-            <p className="eyebrow mb-3">Approach</p>
+            <p className="eyebrow mb-3">{study.approachHeading ?? 'Approach'}</p>
             <ul className="space-y-3 text-cobalt/80 text-lg leading-relaxed list-disc pl-5">
               {study.approach.map((item) => (
                 <li key={item}>{item}</li>
@@ -83,7 +97,7 @@ export default async function CaseStudyPage({ params }: Params) {
         </div>
         <div className="space-y-8">
           <article className="card">
-            <p className="eyebrow mb-3">Results</p>
+            <p className="eyebrow mb-3">{study.resultsHeading ?? 'Results'}</p>
             <ul className="space-y-3 text-cobalt/80 text-lg leading-relaxed list-disc pl-5">
               {study.results.map((item) => (
                 <li key={item}>{item}</li>
@@ -102,6 +116,21 @@ export default async function CaseStudyPage({ params }: Params) {
           </article>
         </div>
       </div>
+
+      {study.sections && study.sections.length > 0 && (
+        <div className="grid md:grid-cols-2 gap-8">
+          {study.sections.map((sec) => (
+            <article key={sec.heading} className="card">
+              <p className="eyebrow mb-3">{sec.heading}</p>
+              <ul className="space-y-3 text-cobalt/80 text-lg leading-relaxed list-disc pl-5">
+                {sec.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      )}
 
       {study.slug === 'dinner-match-lab' && <DinnerMatchDemo />}
 

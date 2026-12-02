@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ExternalLink, Star, GitFork, Globe, ArrowRight } from 'lucide-react'
 import { API_URL } from '@/lib/api'
 import { CASE_STUDIES } from '@/lib/caseStudies'
+import MoriartyArchitecture from '@/components/MoriartyArchitecture'
 
 type FeaturedApp = {
   title: string
@@ -12,6 +13,8 @@ type FeaturedApp = {
   liveUrl: string
   tags: string[]
   caseStudySlug?: string
+  caseStudyLabel?: string
+  diagramPreview?: boolean
 }
 
 const FEATURED_APPS: FeaturedApp[] = [
@@ -23,12 +26,42 @@ const FEATURED_APPS: FeaturedApp[] = [
     caseStudySlug: 'dinner-match-lab',
   },
   {
-    title: 'Moriarty AI: Fraudster Interview Trainer',
-    intro: 'I built Moriarty AI (moriartyai.co), an AI-powered training platform for fraud examiners. Real fraudsters are skilled at deflecting questions and giving away as little as possible, so getting the information needed to build a case is a skill that takes practice. Moriarty AI simulates those interviews with AI agents that play evasive, hard-to-crack suspects, and gives examiners real-time feedback on their questioning. Examiners can sharpen their skills before facing the real thing.',
+    title: 'Moriarty AI',
+    intro: 'A fraud-interview trainer I built and run on my own (beta). Examiners question an AI suspect that lies, deflects, and can walk out, then get scored feedback on their questioning. The case study shows the agent loop, guardrails, and evals.',
     liveUrl: 'https://moriartyai.co/',
-    tags: ['AI', 'Interview Training', 'Fraud Examination'],
+    tags: ['LLM agent', 'Evals (DSPy)', 'Guardrails', 'FastAPI', 'Next.js'],
+    caseStudySlug: 'moriarty-ai',
+    caseStudyLabel: 'See the architecture and case study',
+    diagramPreview: true,
   },
 ]
+
+// Short display names for repos. Unknown repos fall back to Title Case of the slug.
+const REPO_DISPLAY_NAMES: Record<string, string> = {
+  'doj-legal-researcher-agent': 'DOJ Legal Researcher',
+  'ads-compaign-metric': 'Ads Campaign Metrics',
+  'Analyzing-Website-Landing-Page-A-B-Test-Results': 'Landing Page A/B Test',
+  'Analyzing-Website-Landing-Page-A-B-Test-Results-': 'Landing Page A/B Test',
+  portfolio: 'Portfolio Site',
+  'apache-iceberg-for-dummie': 'Iceberg for Dummies',
+  'python-cookbook': 'Python Cookbook',
+  'silas-learn-chinese': 'Learn Chinese',
+  'wikipedia-python-gui-macOs': 'Wikipedia GUI',
+  '12-factor-agents': '12-Factor Agents',
+  'cloud-todo-app': 'Cloud Todo App',
+  'SEC-FILING-RAG': 'SEC Filing RAG',
+  maildog: 'Maildog',
+  'mlflow-hello-world': 'MLflow Hello World',
+}
+
+function repoDisplayName(name: string): string {
+  if (REPO_DISPLAY_NAMES[name]) return REPO_DISPLAY_NAMES[name]
+  return name
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((w) => (w === w.toUpperCase() && w.length <= 4 ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()))
+    .join(' ')
+}
 
 type GithubRepo = {
   id: number
@@ -173,7 +206,7 @@ export default function Projects() {
           <h2 className="font-display text-3xl font-semibold text-cobalt">Production projects</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
-          {CASE_STUDIES.map((c) => (
+          {CASE_STUDIES.filter((c) => !c.sideProject).map((c) => (
             <Link key={c.slug} href={`/work/${c.slug}`} className="card group flex flex-col">
               <p className="text-sm text-cobalt/60">{c.company} · {c.period}</p>
               <h3 className="font-display text-xl font-semibold text-cobalt mt-2 group-hover:text-rust-deep transition-colors duration-300">
@@ -196,7 +229,7 @@ export default function Projects() {
           <p className="eyebrow">Side Projects</p>
           <h2 className="font-display text-3xl font-semibold text-cobalt">Featured apps</h2>
         </div>
-        <div className="grid md:grid-cols-2 gap-8 md:gap-10">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-start">
           {FEATURED_APPS.map((app, i) => (
             <article
               key={app.liveUrl}
@@ -218,6 +251,18 @@ export default function Projects() {
                   <Globe strokeWidth={1.5} size={18} />
                 </span>
               </div>
+              {app.diagramPreview && app.caseStudySlug && (
+                <Link
+                  href={`/work/${app.caseStudySlug}`}
+                  className="mt-4 block group/preview"
+                  aria-label={`${app.title} architecture diagram: open the case study`}
+                >
+                  <div className="transition-transform duration-500 group-hover/preview:scale-[1.01]">
+                    <MoriartyArchitecture variant="preview" />
+                  </div>
+                  <span className="mt-1.5 block text-xs text-cobalt/60">Agent architecture · click to open</span>
+                </Link>
+              )}
               <p className="text-cobalt/80 mt-3 leading-relaxed">
                 {app.intro}
               </p>
@@ -226,7 +271,7 @@ export default function Projects() {
                   href={`/work/${app.caseStudySlug}`}
                   className="mt-3 text-rust hover:text-rust-deep font-medium inline-flex items-center gap-1 transition-colors"
                 >
-                  Read the case study <ArrowRight strokeWidth={1.5} size={16} />
+                  {app.caseStudyLabel ?? 'Read the case study'} <ArrowRight strokeWidth={1.5} size={16} />
                 </Link>
               )}
               <div className="mt-4 flex flex-wrap gap-2">
@@ -283,10 +328,10 @@ export default function Projects() {
                       href={r.html_url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      aria-label={`Open ${r.name} on GitHub`}
+                      aria-label={`Open ${repoDisplayName(r.name)} on GitHub`}
                       className="hover:text-rust-deep transition-colors duration-300 inline-flex items-center gap-2"
                     >
-                      {r.name}
+                      {repoDisplayName(r.name)}
                       <ExternalLink strokeWidth={1.5} size={16} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                     </a>
                   </h3>

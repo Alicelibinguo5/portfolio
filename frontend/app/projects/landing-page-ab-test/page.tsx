@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Landing Page A/B Test Analysis',
+  title: 'Landing Page A/B Test',
   description:
     'A/B testing analysis for landing page conversion: pandas, matplotlib, statsmodels, regression. Project by Libin Guo.',
 }
@@ -24,7 +24,7 @@ export default function ProjectLandingPageAbTest() {
             rel="noreferrer"
             className="hover:text-rust-deep transition-colors inline-flex items-center gap-2"
           >
-            Landing Page A/B Test Analysis
+            Landing Page A/B Test
             <ExternalLink strokeWidth={1.5} size={20} />
           </a>
         </h1>

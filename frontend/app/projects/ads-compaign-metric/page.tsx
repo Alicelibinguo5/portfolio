@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Ads Campaign Metric Pipeline',
+  title: 'Ads Campaign Metrics',
   description:
     'Real-time streaming pipeline for ad campaign metrics: Kafka, Flink, Iceberg, Superset. Project by Libin Guo.',
 }
@@ -24,7 +24,7 @@ export default function ProjectAdsCampaignMetric() {
             rel="noreferrer"
             className="hover:text-rust-deep transition-colors inline-flex items-center gap-2"
           >
-            ads-compaign-metric
+            Ads Campaign Metrics
             <ExternalLink strokeWidth={1.5} size={20} />
           </a>
         </h1>
