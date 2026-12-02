@@ -24,6 +24,8 @@ export type CaseStudy = {
   liveLabel?: string
   // Side projects are linked from Featured apps, not listed under Production projects.
   sideProject?: boolean
+  // Screenshot of the live site shown next to the page header.
+  heroImage?: { src: string; alt: string; domain: string }
   approachHeading?: string
   resultsHeading?: string
   // Extra sections rendered after the main grid.
@@ -151,6 +153,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'scikit-learn', 'Next.js', 'React', 'TypeScript', 'Expo / React Native', 'Stripe', 'LangChain + Gemini'],
     liveUrl: 'https://www.dinnermatchlab.com/',
+    heroImage: {
+      src: '/previews/dinner-match-lab.webp',
+      alt: 'Dinner Match Lab home page: vibe buttons (comfort, healthy, easy weeknight) above a recipe card',
+      domain: 'dinnermatchlab.com',
+    },
   },
   {
     // Facts checked against the Moriarty repo (backend/main.py, services/agent.py,
@@ -213,6 +220,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ['Python', 'FastAPI', 'LangChain', 'Kimi K2 (Moonshot)', 'Gemini 2.5 Flash', 'OpenAI Whisper', 'DSPy', 'PostgreSQL', 'Next.js', 'TypeScript', 'Vercel', 'Railway'],
     liveUrl: 'https://moriartyai.co/',
     liveLabel: 'Visit moriartyai.co',
+    heroImage: {
+      src: '/previews/moriarty-ai.webp',
+      alt: 'Moriarty AI landing page: fraud interview training for teams, with a Start interview button',
+      domain: 'moriartyai.co',
+    },
     sideProject: true,
   },
 ]

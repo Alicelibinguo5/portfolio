@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { CASE_STUDIES, getCaseStudy } from '@/lib/caseStudies'
 import DinnerMatchDemo from '@/components/DinnerMatchDemo'
 import MoriartyArchitecture from '@/components/MoriartyArchitecture'
+import BrowserFrame from '@/components/BrowserFrame'
 
 type Params = { params: Promise<{ slug: string }> }
 
@@ -36,6 +37,7 @@ export default async function CaseStudyPage({ params }: Params) {
         Back to Projects
       </Link>
 
+      <div className={study.heroImage ? 'grid lg:grid-cols-[1fr,0.95fr] gap-10 lg:gap-12 items-center' : ''}>
       <div className="space-y-5 animate-fade-up">
         <p className="eyebrow">
           {study.company} · {study.period}
@@ -59,6 +61,24 @@ export default async function CaseStudyPage({ params }: Params) {
             <ExternalLink strokeWidth={1.5} size={18} />
           </a>
         )}
+      </div>
+      {study.heroImage && (
+        <a
+          href={study.liveUrl ?? study.heroImage.src}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="block animate-fade-up [animation-delay:100ms]"
+          aria-label={`Open ${study.heroImage.domain}`}
+        >
+          <BrowserFrame
+            label={study.heroImage.domain}
+            src={study.heroImage.src}
+            alt={study.heroImage.alt}
+            priority
+            sizes="(min-width: 1024px) 600px, 100vw"
+          />
+        </a>
+      )}
       </div>
 
       <div className="impact-strip animate-fade-up [animation-delay:100ms]">

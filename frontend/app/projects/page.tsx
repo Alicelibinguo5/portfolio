@@ -6,6 +6,8 @@ import { ExternalLink, Star, GitFork, Globe, ArrowRight } from 'lucide-react'
 import { API_URL } from '@/lib/api'
 import { CASE_STUDIES } from '@/lib/caseStudies'
 import MoriartyArchitecture from '@/components/MoriartyArchitecture'
+import BrowserFrame from '@/components/BrowserFrame'
+import AdsPipelineDiagram from '@/components/AdsPipelineDiagram'
 
 type FeaturedApp = {
   title: string
@@ -15,6 +17,7 @@ type FeaturedApp = {
   caseStudySlug?: string
   caseStudyLabel?: string
   diagramPreview?: boolean
+  preview: { src: string; alt: string; domain: string }
 }
 
 const FEATURED_APPS: FeaturedApp[] = [
@@ -24,6 +27,11 @@ const FEATURED_APPS: FeaturedApp[] = [
     liveUrl: 'https://www.dinnermatchlab.com/',
     tags: ['Recommender system', 'scikit-learn', 'FastAPI', 'Next.js', 'Mobile'],
     caseStudySlug: 'dinner-match-lab',
+    preview: {
+      src: '/previews/dinner-match-lab.webp',
+      alt: 'Dinner Match Lab home page: vibe buttons (comfort, healthy, easy weeknight) above a recipe card',
+      domain: 'dinnermatchlab.com',
+    },
   },
   {
     title: 'Moriarty AI',
@@ -33,6 +41,11 @@ const FEATURED_APPS: FeaturedApp[] = [
     caseStudySlug: 'moriarty-ai',
     caseStudyLabel: 'See the architecture and case study',
     diagramPreview: true,
+    preview: {
+      src: '/previews/moriarty-ai.webp',
+      alt: 'Moriarty AI landing page: fraud interview training for teams, with a Start interview button',
+      domain: 'moriartyai.co',
+    },
   },
 ]
 
@@ -113,7 +126,7 @@ export default function Projects() {
   const FEATURED_FULL_NAME = 'Alicelibinguo5/doj-legal-researcher-agent'
   const FEATURED_GOAL = 'A multi-agent system that reads DOJ press releases and sorts out fraud and money-laundering cases.'
   const SECOND_FULL_NAME = 'Alicelibinguo5/ads-compaign-metric'
-  const SECOND_GOAL = 'A streaming pipeline for ad campaign metrics with Kafka, Flink, and Iceberg, shown in Superset.'
+  const SECOND_GOAL = 'A Kafka streaming pipeline for ad campaign metrics, with a Flink and Iceberg design and Superset dashboards.'
   const THIRD_FULL_NAME = 'Alicelibinguo/Analyzing-Website-Landing-Page-A-B-Test-Results-'
   const THIRD_REPO_NAME = 'Analyzing-Website-Landing-Page-A-B-Test-Results-'
   const THIRD_GOAL = 'An A/B test analysis of whether a new landing page lifts conversion, using pandas and regression.'
@@ -239,11 +252,11 @@ export default function Projects() {
           <p className="eyebrow">Side Projects</p>
           <h2 className="font-display text-3xl font-semibold text-cobalt">Featured apps</h2>
         </div>
-        <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-start">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10">
           {FEATURED_APPS.map((app, i) => (
             <article
               key={app.liveUrl}
-              className={`card group overflow-hidden ${i % 2 === 1 ? 'md:translate-y-8' : ''}`}
+              className={`card group overflow-hidden flex flex-col ${i % 2 === 1 ? 'md:translate-y-8' : ''}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-xl font-semibold text-cobalt">
@@ -261,16 +274,28 @@ export default function Projects() {
                   <Globe strokeWidth={1.5} size={18} />
                 </span>
               </div>
+              <a
+                href={app.liveUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-4 block transition-transform duration-500 hover:scale-[1.01]"
+                aria-label={`Open ${app.preview.domain}`}
+              >
+                <BrowserFrame label={app.preview.domain} src={app.preview.src} alt={app.preview.alt} />
+              </a>
               {app.diagramPreview && app.caseStudySlug && (
                 <Link
                   href={`/work/${app.caseStudySlug}`}
-                  className="mt-4 block group/preview"
-                  aria-label={`${app.title} architecture diagram: open the case study`}
+                  className="mt-3 flex items-center gap-3 rounded-xl border border-line/80 bg-panel/60 p-2 pr-3 hover:border-rust/40 transition-colors"
                 >
-                  <div className="transition-transform duration-500 group-hover/preview:scale-[1.01]">
+                  <span className="w-28 shrink-0">
                     <MoriartyArchitecture variant="preview" />
-                  </div>
-                  <span className="mt-1.5 block text-xs text-cobalt/60">Agent architecture · click to open</span>
+                  </span>
+                  <span className="text-sm text-cobalt/80 leading-snug">
+                    <span className="block font-semibold text-cobalt">Agent architecture</span>
+                    Per-turn loop, guardrails, and evals
+                  </span>
+                  <ArrowRight strokeWidth={1.5} size={16} className="ml-auto shrink-0 text-rust" />
                 </Link>
               )}
               <p className="text-cobalt/80 mt-3 leading-relaxed">
@@ -291,7 +316,7 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
-              <div className="mt-5">
+              <div className="mt-auto pt-5">
                 <a
                   href={app.liveUrl}
                   target="_blank"
@@ -349,7 +374,23 @@ export default function Projects() {
                     <span className="text-[10px] px-2.5 py-1 rounded-full bg-rust/20 text-cobalt font-medium tracking-wide">Featured</span>
                   )}
                 </div>
-                <p className="text-cobalt/80 mt-2 leading-relaxed">
+                {isFeatured && (
+                  <div className="mt-4">
+                    <BrowserFrame
+                      label="DOJ Research Agent · dashboard"
+                      src="/previews/doj-legal-researcher.webp"
+                      alt="DOJ Research Agent dashboard: analysis settings and counts of fraud and money-laundering cases"
+                    />
+                  </div>
+                )}
+                {r.full_name === SECOND_FULL_NAME && (
+                  <div className="mt-4">
+                    <BrowserFrame label="Pipeline design · from the repo">
+                      <AdsPipelineDiagram />
+                    </BrowserFrame>
+                  </div>
+                )}
+                <p className="text-cobalt/80 mt-3 leading-relaxed">
                   {isFeatured ? FEATURED_GOAL : r.full_name === SECOND_FULL_NAME ? SECOND_GOAL : r.full_name === THIRD_FULL_NAME || r.name === THIRD_REPO_NAME ? THIRD_GOAL : (REPO_SUMMARIES[r.name] ?? r.description)}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3 text-sm text-cobalt/60">
