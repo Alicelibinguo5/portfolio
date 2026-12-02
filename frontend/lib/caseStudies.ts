@@ -13,6 +13,8 @@ export type CaseStudy = {
   // Descriptive one-liner shown under the heading on the case-study page.
   subtitle?: string
   tagline: string
+  // One short sentence for project cards on /projects. Falls back to tagline.
+  cardSummary?: string
   metrics: { value: string; label: string }[]
   problem: string
   approach: string[]
@@ -38,6 +40,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subtitle: 'Video training-data pipelines for world models',
     tagline:
       'I build the Ray and PySpark pipelines that turn raw video into clean training data for pretraining, SFT, and distillation.',
+    cardSummary: 'Ray and PySpark pipelines that turn raw video into training data for pretraining, SFT, and distillation.',
     metrics: [
       { value: 'Video', label: 'Multimodal data' },
       { value: 'CPU + GPU', label: 'Ray workloads' },
@@ -68,6 +71,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subtitle: 'Scaling a microservice application to run 2,000+ Spark jobs daily on a 20 PB Iceberg lakehouse',
     tagline:
       'I scaled the service that launches 2,000+ Spark jobs a day on our lakehouse, then tuned Spark to make those jobs faster and cheaper.',
+    cardSummary: 'Scaled the service that runs 2,000+ Spark jobs a day, then tuned Spark to save about $0.5M a year.',
     metrics: [
       { value: '20 PB', label: 'Iceberg data lake' },
       { value: '$0.5M', label: 'Saved per year' },
@@ -96,6 +100,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subtitle: 'An agentic AI application that assesses and migrates lakehouse jobs through a conversational interface',
     tagline:
       'MCP servers and a chat interface so teams can assess and migrate Snowflake ingestion jobs to the lakehouse by talking to an agent, plus evals so I could trust what it said.',
+    cardSummary: 'A chat agent on MCP servers, checked by evals, that cut migration assessments from weeks to minutes.',
     metrics: [
       { value: 'Weeks → min', label: 'Assessment time' },
       { value: 'MCP', label: 'Agent tooling' },
@@ -123,6 +128,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subtitle: 'A meal recommendation app that learns your taste from every swipe',
     tagline:
       'I designed, built, and run Dinner Match Lab end to end: swipe-based recipe picks, a learned reranker, daily personalized top 10s, and the data pipelines behind them, on web and mobile.',
+    cardSummary: 'A swipe-based recipe app whose learned reranker builds each user a personalized top 10 every day.',
     metrics: [
       { value: 'Top 10', label: 'Personalized picks per user, daily' },
       { value: 'Web + mobile', label: 'Next.js and Expo apps' },
@@ -157,6 +163,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     subtitle: 'An LLM agent that plays an evasive fraud suspect so examiners can practice interviews',
     tagline:
       'A beta I built and run on my own: fraud examiners interview an AI suspect who lies, deflects, and can walk out, then get scored feedback on their questioning.',
+    cardSummary: 'A beta I built solo: examiners question an AI suspect that lies and deflects, then get scored feedback.',
     metrics: [
       { value: '0.55 → 1.0', label: 'Eval score after one prompt fix' },
       { value: '36', label: 'Hand-written eval turns' },

@@ -20,14 +20,14 @@ type FeaturedApp = {
 const FEATURED_APPS: FeaturedApp[] = [
   {
     title: 'Dinner Match Lab',
-    intro: 'A meal recommendation app I built and run end to end. You swipe on recipes, and a hybrid reranker (rules plus a scikit-learn model trained on your swipes) builds a fresh personalized top 10 every day, on web and mobile.',
+    intro: 'Swipe on recipes; a rules-plus-scikit-learn reranker builds you a fresh top 10 daily, on web and mobile.',
     liveUrl: 'https://www.dinnermatchlab.com/',
     tags: ['Recommender system', 'scikit-learn', 'FastAPI', 'Next.js', 'Mobile'],
     caseStudySlug: 'dinner-match-lab',
   },
   {
     title: 'Moriarty AI',
-    intro: 'A fraud-interview trainer I built and run on my own (beta). Examiners question an AI suspect that lies, deflects, and can walk out, then get scored feedback on their questioning. The case study shows the agent loop, guardrails, and evals.',
+    intro: 'A beta I built solo: examiners question an AI suspect that lies and deflects, then get scored feedback.',
     liveUrl: 'https://moriartyai.co/',
     tags: ['LLM agent', 'Evals (DSPy)', 'Guardrails', 'FastAPI', 'Next.js'],
     caseStudySlug: 'moriarty-ai',
@@ -52,6 +52,17 @@ const REPO_DISPLAY_NAMES: Record<string, string> = {
   'SEC-FILING-RAG': 'SEC Filing RAG',
   maildog: 'Maildog',
   'mlflow-hello-world': 'MLflow Hello World',
+  'libin-inference-service': 'LLM Inference Lab',
+}
+
+// Short card descriptions for repos whose GitHub description is long or unclear.
+const REPO_SUMMARIES: Record<string, string> = {
+  portfolio: 'This site: a Next.js frontend with a FastAPI and Postgres backend.',
+  'libin-inference-service': 'A local LLM inference lab: gateway, mTLS ingress, vLLM serving, metering, and observability.',
+  'python-cookbook': 'Notes on recurring Python coding patterns.',
+  'wikipedia-python-gui-macOs': 'A small PyQt6 desktop app for searching Wikipedia articles.',
+  '12-factor-agents': 'A fork of a guide to principles for building production-ready LLM agents.',
+  'Analyzing-Website-Landing-Page-A-B-Test-Results': 'An A/B test analysis of whether a new landing page lifts conversion, using pandas and regression.',
 }
 
 function repoDisplayName(name: string): string {
@@ -100,12 +111,12 @@ export default function Projects() {
   }, [])
 
   const FEATURED_FULL_NAME = 'Alicelibinguo5/doj-legal-researcher-agent'
-  const FEATURED_GOAL = 'Build a multi-agent system to analyze DOJ press releases and categorize fraud and money-laundering cases.'
+  const FEATURED_GOAL = 'A multi-agent system that reads DOJ press releases and sorts out fraud and money-laundering cases.'
   const SECOND_FULL_NAME = 'Alicelibinguo5/ads-compaign-metric'
-  const SECOND_GOAL = 'Real-time streaming pipeline for ad campaign metrics using Kafka, Flink, and Iceberg with Superset dashboards.'
+  const SECOND_GOAL = 'A streaming pipeline for ad campaign metrics with Kafka, Flink, and Iceberg, shown in Superset.'
   const THIRD_FULL_NAME = 'Alicelibinguo/Analyzing-Website-Landing-Page-A-B-Test-Results-'
   const THIRD_REPO_NAME = 'Analyzing-Website-Landing-Page-A-B-Test-Results-'
-  const THIRD_GOAL = 'A/B testing analysis to assess if a new landing page increases conversion, using pandas, matplotlib, and regression.'
+  const THIRD_GOAL = 'An A/B test analysis of whether a new landing page lifts conversion, using pandas and regression.'
 
   let displayRepos: GithubRepo[] = repos.filter(r => (r.stargazers_count ?? 0) > 0)
   const featuredIndex = displayRepos.findIndex(r => r.full_name === FEATURED_FULL_NAME)
@@ -176,8 +187,7 @@ export default function Projects() {
         <p className="eyebrow">Selected Work</p>
         <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-semibold text-cobalt">Projects</h1>
         <p className="text-lg text-cobalt/70 max-w-2xl">
-          Projects from production data platforms at Reka AI and Apple, plus live apps and
-          open-source work I build on the side.
+          Production data platforms at Reka AI and Apple, plus live apps and open-source side projects.
         </p>
       </div>
 
@@ -212,7 +222,7 @@ export default function Projects() {
               <h3 className="font-display text-xl font-semibold text-cobalt mt-2 group-hover:text-rust-deep transition-colors duration-300">
                 {c.title}
               </h3>
-              <p className="text-cobalt/75 mt-3 leading-relaxed flex-1">{c.tagline}</p>
+              <p className="text-cobalt/75 mt-3 leading-relaxed flex-1">{c.cardSummary ?? c.tagline}</p>
               <div className="mt-5 pt-4 border-t border-line/70 flex items-center justify-between gap-3">
                 <span className="font-display text-lg text-cobalt">{c.metrics[0].value}</span>
                 <span className="text-rust font-medium text-sm inline-flex items-center gap-1">
@@ -340,7 +350,7 @@ export default function Projects() {
                   )}
                 </div>
                 <p className="text-cobalt/80 mt-2 leading-relaxed">
-                  {isFeatured ? FEATURED_GOAL : r.full_name === SECOND_FULL_NAME ? SECOND_GOAL : r.full_name === THIRD_FULL_NAME ? THIRD_GOAL : r.description}
+                  {isFeatured ? FEATURED_GOAL : r.full_name === SECOND_FULL_NAME ? SECOND_GOAL : r.full_name === THIRD_FULL_NAME || r.name === THIRD_REPO_NAME ? THIRD_GOAL : (REPO_SUMMARIES[r.name] ?? r.description)}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3 text-sm text-cobalt/60">
                   {r.language && <span>{r.language}</span>}
