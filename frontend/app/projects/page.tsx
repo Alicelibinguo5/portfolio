@@ -225,7 +225,6 @@ export default function Projects() {
 
       <div>
         <div className="mb-6 space-y-2">
-          <p className="eyebrow">Production Work</p>
           <h2 className="font-display text-3xl font-semibold text-cobalt">Production projects</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-8">

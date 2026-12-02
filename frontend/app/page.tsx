@@ -83,7 +83,6 @@ export default function Home() {
       <div>
       <section className="grid lg:grid-cols-[1.2fr,0.8fr] gap-10 lg:gap-16 items-end">
         <div className="space-y-8 animate-fade-up self-center lg:pb-20">
-          <p className="eyebrow">Libin Guo · Senior Software Engineer (Data Platform)</p>
           <figure className="space-y-4">
             <blockquote>
               <h1 className="font-display text-5xl sm:text-6xl xl:text-[4rem] font-semibold text-cobalt tracking-tight leading-[1.05] [text-wrap:balance]">
