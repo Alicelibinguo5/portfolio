@@ -1,18 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Download, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import SplitHeading from '@/components/SplitHeading'
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
-
 export const metadata: Metadata = {
-  title: 'About & Resume',
+  title: 'About',
   description:
-    'Libin Guo — Senior Software Engineer (Data). Previously Reka AI, Apple, and JPMorgan Chase. Resume and background.',
+    'Libin Guo — Senior Software Engineer (Data). Previously Reka AI, Apple, and JPMorgan Chase. Background and experience.',
 }
 
 export default function About() {
-  const resumeUrl = `${basePath}/resume.pdf`
   const techStack = ['Python', 'SQL', 'Spark (PySpark)', 'Ray', 'Apache Iceberg', 'Kubernetes', 'Airflow', 'dbt', 'Snowflake', 'AWS', 'Terraform', 'WebDataset / Energon', 'MCP', 'LangGraph', 'FastAPI']
 
   return (
@@ -68,7 +65,7 @@ export default function About() {
       </div>
 
 
-      <div className="grid lg:grid-cols-[1fr,0.95fr] gap-8">
+      <div>
         <article className="card">
           <SplitHeading label="Technologies" phrase="tools I reach for" className="mb-4" />
           <p className="text-cobalt/80 mb-5 text-lg">
@@ -85,32 +82,8 @@ export default function About() {
           </ul>
         </article>
 
-        <article className="card">
-          <SplitHeading label="Resume" phrase="on the page" />
-          <p className="text-cobalt/80 mt-2 text-lg">
-            Open a PDF copy of my latest resume.
-          </p>
-          <div className="mt-5">
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary inline-flex items-center gap-2"
-            >
-              <Download strokeWidth={1.5} size={18} />
-              Download PDF
-            </a>
-          </div>
-        </article>
       </div>
 
-      <div className="hidden md:block rounded-3xl overflow-hidden border border-line/50 shadow-botanical" style={{ height: '80vh' }}>
-        <iframe
-          src={resumeUrl}
-          title="Resume"
-          className="w-full h-full bg-white"
-        />
-      </div>
     </section>
   )
 }

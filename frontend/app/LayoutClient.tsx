@@ -8,7 +8,7 @@ import { Menu, X } from 'lucide-react'
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
-  { href: '/about', label: 'About & Resume' },
+  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
 
@@ -85,7 +85,7 @@ export function LayoutClient({ children }: { children: React.ReactNode }) {
         <div className="container-app flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-cobalt/60 font-medium">
           <span>© {new Date().getFullYear()} Libin Guo</span>
           <nav className="flex items-center gap-6" aria-label="Footer links">
-            <Link href="/about" className="hover:text-rust transition-colors">Resume</Link>
+            <Link href="/about" className="hover:text-rust transition-colors">About</Link>
             <Link href="/contact" className="hover:text-rust transition-colors">Contact</Link>
             <a href="https://www.linkedin.com/in/libinguo/" target="_blank" rel="noreferrer" className="hover:text-rust transition-colors">LinkedIn</a>
             <a href="https://github.com/Alicelibinguo5" target="_blank" rel="noreferrer" className="hover:text-rust transition-colors">GitHub</a>

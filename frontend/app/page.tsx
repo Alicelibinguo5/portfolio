@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import React from 'react'
 import Link from 'next/link'
-import { Linkedin, Github, Mail, ArrowRight, FileText, MessageCircle, MapPin } from 'lucide-react'
+import { Linkedin, Github, Mail, ArrowRight, MessageCircle, MapPin } from 'lucide-react'
 import { CASE_STUDIES } from '@/lib/caseStudies'
 import CollageHero from '@/components/CollageHero'
 import SplitHeading from '@/components/SplitHeading'
@@ -10,7 +10,6 @@ const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedi
 const githubUrl = 'https://github.com/Alicelibinguo5'
 const substackUrl = 'https://substack.com/@aliceguo/posts'
 const email = 'libinguo89@gmail.com'
-const resumeUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/resume.pdf`
 
 export const metadata: Metadata = {
   title: { absolute: 'Libin Guo — Senior Software Engineer (Data)' },
@@ -97,8 +96,8 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/about" className="btn-primary inline-flex items-center gap-2">
-              View resume
-              <FileText strokeWidth={1.5} size={18} />
+              About me
+              <ArrowRight strokeWidth={1.5} size={18} />
             </Link>
             <Link href="/projects" className="btn-secondary inline-flex items-center gap-2">
               See projects
@@ -236,15 +235,6 @@ export default function Home() {
               <MessageCircle strokeWidth={1.5} size={18} />
               Get in touch
             </Link>
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full border border-cream/50 text-cream text-sm font-semibold tracking-wide hover:bg-cream/10 transition-colors"
-            >
-              <FileText strokeWidth={1.5} size={18} />
-              Resume PDF
-            </a>
           </div>
         </div>
       </section>
