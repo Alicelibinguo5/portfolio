@@ -34,13 +34,6 @@ const PATH = [
   { when: '2026', org: 'Reka AI', role: 'Member of Technical Staff, Data Platform', note: 'Video training data for world models' },
 ]
 
-const STATS = [
-  { value: '9+', label: 'years building data pipelines and platforms' },
-  { value: '20 PB', label: 'Iceberg lakehouse at Apple' },
-  { value: '2,000+', label: 'Spark jobs run daily' },
-  { value: '$0.5M', label: 'saved per year through Spark tuning' },
-]
-
 const KEY_SKILLS = ['Spark', 'Python', 'Airflow', 'Kubernetes', 'AWS']
 
 const FOCUS = [
@@ -185,16 +178,7 @@ export default function Home() {
       </div>
 
       {/* Proof */}
-      <section className="space-y-10" aria-label="Numbers and skills">
-        <div className="stat-row">
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <p className="font-display text-4xl md:text-5xl font-semibold text-cobalt">{s.value}</p>
-              <p className="mt-2 text-sm text-cobalt/65 leading-snug">{s.label}</p>
-            </div>
-          ))}
-        </div>
-        <div className="vine-divider" aria-hidden="true" />
+      <section className="space-y-10" aria-label="Key skills">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <span className="text-xs uppercase tracking-[0.16em] text-cobalt/55">Key skills</span>
           <ul className="flex flex-wrap gap-2">
