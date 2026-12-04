@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch with Libin Guo — data engineering roles, consulting, or project inquiries. LinkedIn, GitHub, and contact form.',
+    'Get in touch with Libin Guo — data engineering roles, consulting, or project inquiries. Email, LinkedIn, and GitHub.',
 }
 
 export default function ContactLayout({
