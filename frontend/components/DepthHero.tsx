@@ -89,9 +89,9 @@ function PaperDisc() {
           <feDisplacementMap in="SourceGraphic" scale="9" />
         </filter>
       </defs>
-      <circle cx="108" cy="106" r="86" fill="#AB4200" opacity="0.14" filter="url(#torn-edge)" />
-      <circle cx="100" cy="100" r="86" fill="#DCE6F4" filter="url(#torn-edge)" />
-      <circle cx="100" cy="100" r="93" {...stroke} strokeWidth={1.2} stroke="#0048AC" opacity="0.35" strokeDasharray="2 7" />
+      <circle cx="108" cy="106" r="86" fill="#FF9FC8" opacity="0.35" filter="url(#torn-edge)" />
+      <circle cx="100" cy="100" r="86" fill="#F7F1E6" filter="url(#torn-edge)" />
+      <circle cx="100" cy="100" r="93" {...stroke} strokeWidth={1.2} stroke="#FF9FC8" opacity="0.6" strokeDasharray="2 7" />
     </svg>
   )
 }
@@ -100,7 +100,7 @@ function PaperDisc() {
 function BookDoodle() {
   return (
     <svg viewBox="0 0 120 80" className="doodle w-full h-auto" style={{ '--delay': '0.9s' } as CSSProperties} aria-hidden="true">
-      <g {...stroke} stroke="#0048AC">
+      <g {...stroke} stroke="#F7F1E6">
         <path pathLength={1} d="M60 18 C45 10 25 10 8 16 L8 66 C25 60 45 60 60 68 Z" />
         <path pathLength={1} d="M60 18 C75 10 95 10 112 16 L112 66 C95 60 75 60 60 68" />
         <path pathLength={1} d="M18 30 C28 27 40 27 50 30" />
@@ -117,7 +117,7 @@ function BookDoodle() {
 function PipelineDoodle() {
   return (
     <svg viewBox="0 0 140 90" className="doodle w-full h-auto" style={{ '--delay': '1.1s' } as CSSProperties} aria-hidden="true">
-      <g {...stroke} stroke="#AB4200">
+      <g {...stroke} stroke="#FF9FC8">
         <circle pathLength={1} cx="15" cy="20" r="8" />
         <circle pathLength={1} cx="15" cy="70" r="8" />
         <circle pathLength={1} cx="65" cy="45" r="9" />
@@ -135,8 +135,8 @@ function PipelineDoodle() {
 function IcebergDoodle() {
   return (
     <svg viewBox="0 0 110 100" className="doodle w-full h-auto" style={{ '--delay': '1.3s' } as CSSProperties} aria-hidden="true">
-      <path d="M30 46 L22 70 L40 92 L72 94 L88 66 L80 46 Z" fill="#0048AC" opacity="0.08" />
-      <g {...stroke} stroke="#0048AC">
+      <path d="M30 46 L22 70 L40 92 L72 94 L88 66 L80 46 Z" fill="#F7F1E6" opacity="0.08" />
+      <g {...stroke} stroke="#F7F1E6">
         <path pathLength={1} d="M35 42 L48 18 L56 26 L64 12 L76 42" />
         <path pathLength={1} d="M30 46 L22 70 L40 92 L72 94 L88 66 L80 46" opacity="0.45" />
         <path pathLength={1} d="M4 43 C18 38 30 47 44 42 C58 37 70 47 84 42 C94 39 100 44 107 42" />
@@ -150,8 +150,8 @@ function Sparkle({ delay, filled = false }: { delay: number; filled?: boolean })
     <svg viewBox="0 0 40 40" className="doodle-pop w-full h-auto" style={{ '--delay': `${delay}s` } as CSSProperties} aria-hidden="true">
       <path
         d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2 Z"
-        fill={filled ? '#AB4200' : 'none'}
-        stroke="#AB4200"
+        fill={filled ? '#FF9FC8' : 'none'}
+        stroke="#FF9FC8"
         strokeWidth={2}
         strokeLinejoin="round"
       />

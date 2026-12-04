@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
-import { Noto_Serif_SC, Playfair_Display, Source_Sans_3 } from 'next/font/google'
+import { Inter_Tight, Noto_Serif_SC, Source_Sans_3 } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 import { LayoutClient } from './LayoutClient'
 import DepthEffects from '@/components/DepthEffects'
 
-const playfair = Playfair_Display({
+const display = Inter_Tight({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
   display: 'swap',
 })
 
@@ -95,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${sourceSans.variable} ${notoSerifSC.variable}`}>
+    <html lang="en" className={`${display.variable} ${sourceSans.variable} ${notoSerifSC.variable}`}>
       <head>
         <script
           type="application/ld+json"

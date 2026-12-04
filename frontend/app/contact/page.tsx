@@ -60,7 +60,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="p-3 rounded-full bg-white/80 text-cobalt/80 hover:text-rust transition-colors duration-300"
+                className="p-3 rounded-full bg-panel text-cobalt/80 hover:text-rust transition-colors duration-300"
               >
                 <Linkedin strokeWidth={1.5} size={22} />
               </a>
@@ -69,7 +69,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="p-3 rounded-full bg-white/80 text-cobalt/80 hover:text-rust transition-colors duration-300"
+                className="p-3 rounded-full bg-panel text-cobalt/80 hover:text-rust transition-colors duration-300"
               >
                 <Github strokeWidth={1.5} size={22} />
               </a>

@@ -7,26 +7,30 @@ export default {
   ],
   theme: {
     extend: {
+      // Night theme. Token names are kept from the old light theme so every page
+      // follows: paper = page background, cobalt = main text, rust = pink accent.
       colors: {
-        paper: '#FFFFFF',
-        cobalt: '#0048AC',
-        rust: '#AB4200',
-        'rust-deep': '#8A3500',
-        navy: '#020E1C',
-        sand: '#E9E6DF',
-        panel: '#F5F4F0',
-        line: '#E4E2DC',
+        paper: '#1A1C3B',
+        cobalt: '#F7F1E6',
+        rust: '#FF9FC8',
+        'rust-deep': '#FF7DB4',
+        navy: '#111230',
+        sand: '#2C2F5C',
+        panel: '#23264B',
+        line: '#363A6E',
+        cream: '#F7F1E6',
+        ink: '#1A1C3B',
       },
       fontFamily: {
-        display: ['var(--font-playfair)', 'Georgia', 'serif'],
+        display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['var(--font-source-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         'serif-zh': ['var(--font-noto-serif-sc)', 'Songti SC', 'STSong', 'serif'],
       },
       boxShadow: {
-        botanical: '0 4px 6px -1px rgba(2, 14, 28, 0.05)',
-        'botanical-md': '0 10px 15px -3px rgba(2, 14, 28, 0.05)',
-        'botanical-lg': '0 20px 40px -10px rgba(2, 14, 28, 0.05)',
-        'botanical-xl': '0 25px 50px -12px rgba(2, 14, 28, 0.15)',
+        botanical: '0 4px 10px -2px rgba(5, 6, 20, 0.35)',
+        'botanical-md': '0 14px 30px -8px rgba(5, 6, 20, 0.5)',
+        'botanical-lg': '0 24px 48px -12px rgba(5, 6, 20, 0.55)',
+        'botanical-xl': '0 30px 60px -14px rgba(5, 6, 20, 0.65)',
       },
       borderRadius: { '3xl': '24px' },
       transitionDuration: { '500': '500ms', '700': '700ms', '1000': '1000ms' },

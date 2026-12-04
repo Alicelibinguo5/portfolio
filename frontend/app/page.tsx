@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import React from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { Linkedin, Github, Mail, ArrowRight, FileText, MessageCircle, MapPin } from 'lucide-react'
 import { CASE_STUDIES } from '@/lib/caseStudies'
 import DepthHero from '@/components/DepthHero'
+import DepthPortrait from '@/components/DepthPortrait'
 import SplitHeading from '@/components/SplitHeading'
 
 const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/in/libinguo/'
@@ -86,8 +86,8 @@ export default function Home() {
         <div className="space-y-8 animate-fade-up self-center lg:pb-20">
           <figure className="space-y-4">
             <blockquote>
-              <h1 className="font-display text-5xl sm:text-6xl xl:text-[4rem] font-semibold text-cobalt tracking-tight leading-[1.05] [text-wrap:balance]">
-                &ldquo;I have no special talent. I am only passionately curious.&rdquo;
+              <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-bold text-cobalt tracking-[-0.05em] leading-[0.98] [text-wrap:balance]">
+                &ldquo;I have no special talent. I am only <span className="text-rust">passionately curious.</span>&rdquo;
               </h1>
             </blockquote>
             <figcaption className="text-base text-cobalt/60">— Albert Einstein</figcaption>
@@ -107,10 +107,10 @@ export default function Home() {
             </Link>
           </div>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-cobalt/75">
-            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 font-medium text-emerald-800">
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-3 py-1 font-medium text-emerald-300">
               <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
               Open to Senior Data, Data Platform, AI &amp; Applied AI Engineer roles
             </span>
@@ -138,12 +138,12 @@ export default function Home() {
         </div>
 
         <DepthHero>
-          <Image
+          <DepthPortrait
             src="/portrait-cutout.webp"
+            depthSrc="/portrait-depth.webp"
             alt="Libin Guo"
             width={760}
             height={879}
-            priority
             className="hero-portrait"
           />
         </DepthHero>
@@ -235,13 +235,13 @@ export default function Home() {
       <section className="full-bleed path-band text-center">
         <div className="container-app py-8 md:py-12 space-y-6">
           <h2 className="font-display text-4xl md:text-5xl font-semibold">Hiring for a senior data role?</h2>
-          <p className="text-paper/75 max-w-xl mx-auto text-lg">
+          <p className="text-cream/75 max-w-xl mx-auto text-lg">
             I&apos;d like to hear about the platform you&apos;re building and the data problems behind it.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full bg-paper text-cobalt text-sm font-medium tracking-widest uppercase hover:bg-sand transition-colors"
+              className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full bg-rust text-ink text-sm font-semibold tracking-wide hover:bg-rust-deep transition-colors"
             >
               <MessageCircle strokeWidth={1.5} size={18} />
               Get in touch
@@ -250,7 +250,7 @@ export default function Home() {
               href={resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full border border-paper/50 text-paper text-sm font-medium tracking-widest uppercase hover:bg-paper/10 transition-colors"
+              className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full border border-cream/50 text-cream text-sm font-semibold tracking-wide hover:bg-cream/10 transition-colors"
             >
               <FileText strokeWidth={1.5} size={18} />
               Resume PDF
