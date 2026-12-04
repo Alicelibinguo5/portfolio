@@ -225,29 +225,6 @@ export default function Projects() {
 
       <div>
         <div className="mb-6 space-y-2">
-          <h2 className="font-display text-3xl font-semibold text-cobalt">Production projects</h2>
-        </div>
-        <div className="grid md:grid-cols-3 gap-8">
-          {CASE_STUDIES.filter((c) => !c.sideProject).map((c) => (
-            <Link key={c.slug} href={`/work/${c.slug}`} className="card group flex flex-col">
-              <p className="text-sm text-cobalt/60">{c.company} · {c.period}</p>
-              <h3 className="font-display text-xl font-semibold text-cobalt mt-2 group-hover:text-rust-deep transition-colors duration-300">
-                {c.title}
-              </h3>
-              <p className="text-cobalt/75 mt-3 leading-relaxed flex-1">{c.cardSummary ?? c.tagline}</p>
-              <div className="mt-5 pt-4 border-t border-line/70 flex items-center justify-between gap-3">
-                <span className="font-display text-lg text-cobalt">{c.metrics[0].value}</span>
-                <span className="text-rust font-medium text-sm inline-flex items-center gap-1">
-                  Read project <ArrowRight strokeWidth={1.5} size={14} />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <div className="mb-6 space-y-2">
           <p className="eyebrow">Side Projects</p>
           <h2 className="font-display text-3xl font-semibold text-cobalt">Featured apps</h2>
         </div>
@@ -327,6 +304,29 @@ export default function Projects() {
                 </a>
               </div>
             </article>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <div className="mb-6 space-y-2">
+          <h2 className="font-display text-3xl font-semibold text-cobalt">Production projects</h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {CASE_STUDIES.filter((c) => !c.sideProject).map((c) => (
+            <Link key={c.slug} href={`/work/${c.slug}`} className="card group flex flex-col">
+              <p className="text-sm text-cobalt/60">{c.company} · {c.period}</p>
+              <h3 className="font-display text-xl font-semibold text-cobalt mt-2 group-hover:text-rust-deep transition-colors duration-300">
+                {c.title}
+              </h3>
+              <p className="text-cobalt/75 mt-3 leading-relaxed flex-1">{c.cardSummary ?? c.tagline}</p>
+              <div className="mt-5 pt-4 border-t border-line/70 flex items-center justify-between gap-3">
+                <span className="font-display text-lg text-cobalt">{c.metrics[0].value}</span>
+                <span className="text-rust font-medium text-sm inline-flex items-center gap-1">
+                  Read project <ArrowRight strokeWidth={1.5} size={14} />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </div>
