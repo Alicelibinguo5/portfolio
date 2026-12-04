@@ -465,13 +465,7 @@ body {
   letter-spacing: -0.035em;
 }
 
-/* ---------- Collage hero: torn head with 3D objects ---------- */
-.collage {
-  --mx: 0;
-  --my: 0;
-  --sy: 0;
-}
-
+/* ---------- Hero portrait: paper cut-out on a pink glow ---------- */
 .collage-glow {
   position: absolute;
   left: 50%;
@@ -491,7 +485,9 @@ body {
   aspect-ratio: 788 / 907;
   transform: translateX(-50%);
   opacity: 0;
-  animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  animation:
+    hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
+    hero-float 8s ease-in-out 1.15s infinite;
 }
 
 .collage-layer {
@@ -500,81 +496,12 @@ body {
   width: 100%;
   height: 100%;
   user-select: none;
-}
-
-.collage-layer.z-\[2\] {
   filter: drop-shadow(0 14px 30px rgba(5, 6, 20, 0.5));
 }
 
-.collage-item {
-  position: absolute;
-  transform: translate3d(
-    calc(var(--mx) * var(--d, 1) * 14px),
-    calc(var(--my) * var(--d, 1) * 10px - var(--sy) * var(--d, 1) * 0.14px),
-    0
-  );
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: grab;
-}
-
-.collage-item:hover {
-  animation: collage-wiggle 0.7s ease;
-}
-
-.collage-bob {
-  animation: collage-bob var(--bob, 3.6s) ease-in-out calc(var(--delay, 0.6s) + 0.9s) infinite;
-}
-
-.collage-pop {
-  display: block;
-  width: 100%;
-  height: auto;
-  user-select: none;
-  filter: drop-shadow(0 16px 18px rgba(5, 6, 20, 0.45));
-  opacity: 0;
-  transform: translateY(80%) scale(0.2);
-  animation: collage-pop 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0.6s) forwards;
-}
-
-@keyframes collage-pop {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
-  }
-}
-
-@keyframes collage-bob {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -8px; }
-}
-
-/* individual rotate/scale so the wiggle does not fight the parallax transform */
-@keyframes collage-wiggle {
-  0% { rotate: 0deg; scale: 1; }
-  25% { rotate: -9deg; scale: 1.08; }
-  55% { rotate: 7deg; scale: 1.08; }
-  80% { rotate: -3deg; scale: 1.03; }
-  100% { rotate: 0deg; scale: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .collage-head,
-  .collage-pop {
+  .collage-head {
     animation: none;
     opacity: 1;
-  }
-
-  .collage-pop {
-    transform: rotate(var(--tilt, 0deg));
-  }
-
-  .collage-bob,
-  .collage-item:hover {
-    animation: none;
-  }
-
-  .collage-item {
-    transform: none;
-    transition: none;
   }
 }
