@@ -3,8 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Linkedin, Github, Mail, ArrowRight, FileText, MessageCircle, MapPin } from 'lucide-react'
 import { CASE_STUDIES } from '@/lib/caseStudies'
-import DepthHero from '@/components/DepthHero'
-import DepthPortrait from '@/components/DepthPortrait'
+import CollageHero from '@/components/CollageHero'
 import SplitHeading from '@/components/SplitHeading'
 
 const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/in/libinguo/'
@@ -137,16 +136,7 @@ export default function Home() {
           </div>
         </div>
 
-        <DepthHero>
-          <DepthPortrait
-            src="/portrait-cutout.webp"
-            depthSrc="/portrait-depth.webp"
-            alt="Libin Guo"
-            width={760}
-            height={879}
-            className="hero-portrait"
-          />
-        </DepthHero>
+        <CollageHero />
       </section>
 
       {/* Path */}

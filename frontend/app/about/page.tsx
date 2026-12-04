@@ -8,44 +8,12 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 export const metadata: Metadata = {
   title: 'About & Resume',
   description:
-    'Libin Guo — Senior Software Engineer (Data). Previously Reka AI, Apple, and JPMorgan Chase. Resume, experience, and background.',
+    'Libin Guo — Senior Software Engineer (Data). Previously Reka AI, Apple, and JPMorgan Chase. Resume and background.',
 }
 
 export default function About() {
   const resumeUrl = `${basePath}/resume.pdf`
   const techStack = ['Python', 'SQL', 'Spark (PySpark)', 'Ray', 'Apache Iceberg', 'Kubernetes', 'Airflow', 'dbt', 'Snowflake', 'AWS', 'Terraform', 'WebDataset / Energon', 'MCP', 'LangGraph', 'FastAPI']
-  const experience = [
-    {
-      company: 'Reka AI',
-      role: 'Member of Technical Staff, Data Platform',
-      dates: 'May 2026 – Oct 2026',
-      summary: 'Ray-on-Kubernetes and PySpark pipelines preparing video training data for world models, with data-quality gates and WebDataset delivery for pretraining, SFT, and distillation.',
-    },
-    {
-      company: 'Apple',
-      role: 'Senior Software Engineer, Data Platform',
-      dates: 'Dec 2021 – Jan 2026',
-      summary: 'Scaled the lakehouse platform behind a 20 PB Iceberg data lake, including the microservice application running 2,000+ Spark jobs daily; modernized large-scale legacy pipelines, moving them from on-prem to the cloud and from pandas to Spark; saved $0.5M/year through Spark tuning; built an MCP-based AI agent for lakehouse migration assessment.',
-    },
-    {
-      company: 'JPMorgan Chase',
-      role: 'Data Engineer',
-      dates: 'Oct 2020 – Nov 2021',
-      summary: 'Real-time ingestion into the data lake with Kafka/Kinesis, AWS Glue, Lambda, and Step Functions, managed in Terraform.',
-    },
-    {
-      company: 'Healthmine',
-      role: 'Data Engineer',
-      dates: 'Sep 2018 – Oct 2020',
-      summary: 'Multi-tenant claims ETL on AWS, a Postgres warehouse with Airflow and Spark on EMR, and migration of Talend jobs to Airflow.',
-    },
-    {
-      company: 'Qlarant',
-      role: 'Senior Data Analyst',
-      dates: 'Mar 2016 – Aug 2018',
-      summary: 'Statistical analysis to detect Medicare fraud with SQL, SAS, and Tableau.',
-    },
-  ]
 
   return (
     <section className="space-y-12 md:space-y-16">
@@ -99,22 +67,6 @@ export default function About() {
         </article>
       </div>
 
-      <article className="card">
-        <SplitHeading label="Where I've worked" phrase="the long version" className="mb-6" />
-        <ol className="space-y-6 border-l border-line/70 pl-6">
-          {experience.map((job) => (
-            <li key={job.company} className="relative">
-              <span className="absolute -left-[1.85rem] top-2 h-3 w-3 rounded-full bg-rust" aria-hidden="true" />
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="font-display text-xl font-semibold text-cobalt">{job.company}</h3>
-                <p className="text-sm text-cobalt/60">{job.dates}</p>
-              </div>
-              <p className="text-cobalt/75 font-medium">{job.role}</p>
-              <p className="mt-1 text-cobalt/70 leading-relaxed">{job.summary}</p>
-            </li>
-          ))}
-        </ol>
-      </article>
 
       <div className="grid lg:grid-cols-[1fr,0.95fr] gap-8">
         <article className="card">
