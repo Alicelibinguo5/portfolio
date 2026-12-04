@@ -7,7 +7,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 export const metadata: Metadata = {
   title: 'About & Resume',
   description:
-    'Libin Guo — Senior Software Engineer (Data Platform). Previously Reka AI, Apple, and JPMorgan Chase. Resume, experience, and background.',
+    'Libin Guo — Senior Software Engineer (Data). Previously Reka AI, Apple, and JPMorgan Chase. Resume, experience, and background.',
 }
 
 export default function About() {
@@ -54,8 +54,8 @@ export default function About() {
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-semibold text-cobalt">About</h1>
           <div className="text-cobalt/80 space-y-4 text-lg max-w-2xl leading-relaxed">
             <p>
-              I&apos;m a senior data engineer who builds the infrastructure underneath analytics and
-              AI. Most recently I was at Reka AI, building Ray-on-Kubernetes pipelines that turn raw
+              I&apos;m a Senior Software Engineer (Data) who builds the infrastructure
+              underneath analytics and AI. Most recently I was at Reka AI, building Ray-on-Kubernetes pipelines that turn raw
               video into training data for world models. Before that I spent four years on
               Apple&apos;s data platform, scaling a 20 PB Iceberg lakehouse that runs 2,000+ Spark
               jobs a day.

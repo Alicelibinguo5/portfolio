@@ -12,9 +12,15 @@ const email = 'libinguo89@gmail.com'
 const resumeUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/resume.pdf`
 
 export const metadata: Metadata = {
-  title: { absolute: 'Libin Guo — Senior Software Engineer (Data Platform)' },
+  title: { absolute: 'Libin Guo — Senior Software Engineer (Data)' },
   description:
-    'Libin Guo — Senior Software Engineer (Data Platform). Petabyte-scale lakehouses and AI training-data pipelines with Spark, Ray, Iceberg, and Kubernetes. Previously Reka AI, Apple, JPMorgan Chase.',
+    'Libin Guo — Senior Software Engineer (Data). Petabyte-scale lakehouses and AI training-data pipelines with Spark, Ray, Iceberg, and Kubernetes. Previously Reka AI, Apple, JPMorgan Chase.',
+}
+
+// Company marks (simple-icons, CC0), drawn in the current text color.
+const LOGO_PATHS: Record<string, string> = {
+  'JPMorgan Chase': 'M0 15.415c0 .468.38.85.848.85h5.937V.575L0 7.72v7.695m15.416 8.582c.467 0 .846-.38.846-.849v-5.937H.573l7.146 6.785h7.697M24 8.587a.844.844 0 0 0-.847-.846h-5.938V23.43l6.782-7.148L24 8.586M8.585.003a.847.847 0 0 0-.847.847v5.94h15.688L16.282.003H8.585Z',
+  Apple: 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701',
 }
 
 const PATH = [
@@ -92,9 +98,8 @@ export default function Home() {
             <figcaption className="text-base text-cobalt/60">— Albert Einstein</figcaption>
           </figure>
           <p className="text-lg md:text-xl text-cobalt/80 max-w-2xl leading-relaxed">
-            I&apos;m a Senior Software Engineer (Data Platform) with 9+ years building large-scale data pipelines and data
-            platforms — most recently a 20 PB Iceberg lakehouse at <b className="text-cobalt">Apple</b> and
-            video training-data pipelines for world models at <b className="text-cobalt">Reka AI</b>.
+            I&apos;m a Senior Software Engineer (Data) with 9+ years building large-scale data pipelines and data
+            platforms.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/about" className="btn-primary inline-flex items-center gap-2">
@@ -160,7 +165,14 @@ export default function Home() {
             {PATH.map((step) => (
               <li key={step.org}>
                 <span className="when">{step.when}</span>
-                <b>{step.org}</b>
+                <b className="items-center gap-2" style={{ display: 'flex' }}>
+                  {LOGO_PATHS[step.org] && (
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-[0.9em] w-[0.9em] shrink-0">
+                      <path d={LOGO_PATHS[step.org]} />
+                    </svg>
+                  )}
+                  {step.org}
+                </b>
                 <span className="role">{step.role}</span>
                 <span className="note">{step.note}</span>
               </li>
