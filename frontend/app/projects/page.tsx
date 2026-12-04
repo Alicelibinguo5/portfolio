@@ -8,6 +8,7 @@ import { CASE_STUDIES } from '@/lib/caseStudies'
 import MoriartyArchitecture from '@/components/MoriartyArchitecture'
 import BrowserFrame from '@/components/BrowserFrame'
 import AdsPipelineDiagram from '@/components/AdsPipelineDiagram'
+import SplitHeading from '@/components/SplitHeading'
 
 type FeaturedApp = {
   title: string
@@ -197,8 +198,7 @@ export default function Projects() {
   return (
     <section className="space-y-14 md:space-y-16">
       <div className="animate-fade-up space-y-4">
-        <p className="eyebrow">Selected Work</p>
-        <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-semibold text-cobalt">Projects</h1>
+        <SplitHeading as="h1" label="Projects" phrase="built and shipped" />
         <p className="text-lg text-cobalt/70 max-w-2xl">
           Production data platforms at Reka AI and Apple, plus live apps and open-source side projects.
         </p>
@@ -225,14 +225,14 @@ export default function Projects() {
 
       <div>
         <div className="mb-6 space-y-2">
-          <p className="eyebrow">Side Projects</p>
-          <h2 className="font-display text-3xl font-semibold text-cobalt">Featured apps</h2>
+          <SplitHeading label="Featured apps" phrase="built for real people" />
         </div>
-        <div className="grid md:grid-cols-2 gap-8 md:gap-10">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10 tilt-scene">
           {FEATURED_APPS.map((app, i) => (
             <article
               key={app.liveUrl}
               className={`card group overflow-hidden flex flex-col ${i % 2 === 1 ? 'md:translate-y-8' : ''}`}
+              data-tilt
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-xl font-semibold text-cobalt">
@@ -310,11 +310,11 @@ export default function Projects() {
 
       <div>
         <div className="mb-6 space-y-2">
-          <h2 className="font-display text-3xl font-semibold text-cobalt">Production projects</h2>
+          <SplitHeading label="Production projects" phrase="at petabyte scale" />
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8 tilt-scene">
           {CASE_STUDIES.filter((c) => !c.sideProject).map((c) => (
-            <Link key={c.slug} href={`/work/${c.slug}`} className="card group flex flex-col">
+            <Link key={c.slug} href={`/work/${c.slug}`} className="card group flex flex-col" data-tilt>
               <p className="text-sm text-cobalt/60">{c.company} · {c.period}</p>
               <h3 className="font-display text-xl font-semibold text-cobalt mt-2 group-hover:text-rust-deep transition-colors duration-300">
                 {c.title}
@@ -333,14 +333,13 @@ export default function Projects() {
 
       <div>
         <div className="mb-6 space-y-2">
-          <p className="eyebrow">Open Source</p>
-          <h2 className="font-display text-3xl font-semibold text-cobalt">More on GitHub</h2>
+          <SplitHeading label="More on GitHub" phrase="in the open" />
         </div>
         <div className="vine-divider" aria-hidden="true" />
         {error && (
           <p className="mt-6 text-sm text-cobalt/60">Live GitHub stats are unavailable right now; showing highlights.</p>
         )}
-        <div className="grid md:grid-cols-2 gap-10 md:gap-14 mt-10">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-14 mt-10 tilt-scene">
           {loading && Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="card animate-pulse">
               <div className="h-6 w-2/3 bg-panel rounded" />
@@ -355,7 +354,7 @@ export default function Projects() {
             const stagger = i % 2 === 1 ? 'md:translate-y-8' : ''
 
             return (
-              <article key={r.id} className={`card group ${stagger}`}>
+              <article key={r.id} className={`card group ${stagger}`} data-tilt>
                 <div className="flex items-center gap-3">
                   <h3 className="font-display text-xl font-semibold text-cobalt">
                     <a

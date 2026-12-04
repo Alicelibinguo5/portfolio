@@ -4,6 +4,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Linkedin, Github, Mail, ArrowRight, FileText, MessageCircle, MapPin } from 'lucide-react'
 import { CASE_STUDIES } from '@/lib/caseStudies'
+import DepthHero from '@/components/DepthHero'
+import SplitHeading from '@/components/SplitHeading'
 
 const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/in/libinguo/'
 const githubUrl = 'https://github.com/Alicelibinguo5'
@@ -142,7 +144,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-art">
+        <DepthHero>
           <Image
             src="/portrait-cutout.webp"
             alt="Libin Guo"
@@ -151,7 +153,7 @@ export default function Home() {
             priority
             className="hero-portrait"
           />
-        </div>
+        </DepthHero>
       </section>
 
       {/* Path */}
@@ -162,8 +164,8 @@ export default function Home() {
             <span>From fraud analytics to petabyte-scale platforms to AI training data — each move closer to the data models learn from.</span>
           </div>
           <ol className="path-list">
-            {PATH.map((step) => (
-              <li key={step.org}>
+            {PATH.map((step, i) => (
+              <li key={step.org} data-reveal style={{ '--i': i } as React.CSSProperties}>
                 <span className="when">{step.when}</span>
                 <b className="items-center gap-2" style={{ display: 'flex' }}>
                   {LOGO_PATHS[step.org] && (
@@ -207,13 +209,10 @@ export default function Home() {
 
       {/* Focus areas */}
       <section className="space-y-8">
-        <div className="space-y-2">
-          <p className="eyebrow">What I Do</p>
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-cobalt">Focus areas</h2>
-        </div>
-        <ol className="grid md:grid-cols-3 gap-8">
+        <SplitHeading label="Focus areas" phrase="where I go deep" />
+        <ol className="grid md:grid-cols-3 gap-8 tilt-scene">
           {FOCUS.map((f, i) => (
-            <li key={f.title} className="card">
+            <li key={f.title} className="card" data-tilt>
               <p className="font-display text-sm text-rust">0{i + 1}</p>
               <h3 className="font-display text-xl font-semibold text-cobalt mt-2">{f.title}</h3>
               <p className="text-cobalt/75 mt-3 leading-relaxed">{f.body}</p>
@@ -225,10 +224,7 @@ export default function Home() {
       {/* Selected work */}
       <section className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-2">
-            <p className="eyebrow">Selected Work</p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-cobalt">Production projects</h2>
-          </div>
+          <SplitHeading label="Selected work" phrase="running in production" />
           <Link href="/projects" className="text-rust hover:text-rust-deep font-medium inline-flex items-center gap-1 transition-colors">
             All projects <ArrowRight strokeWidth={1.5} size={16} />
           </Link>

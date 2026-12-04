@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Linkedin, Github, Send } from 'lucide-react'
 import { API_URL } from '@/lib/api'
+import SplitHeading from '@/components/SplitHeading'
 
 const INTENT_OPTIONS = [
   { value: '', label: "I'm reaching out about…" },
@@ -45,8 +46,7 @@ export default function Contact() {
       <div className="grid lg:grid-cols-[0.9fr,1.1fr] gap-10">
         <div className="space-y-8 animate-fade-up">
           <div className="space-y-4">
-            <p className="eyebrow">Let&apos;s Build</p>
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-semibold text-cobalt">Contact</h1>
+            <SplitHeading as="h1" label="Contact" phrase="let's build something" />
             <p className="text-cobalt/80 text-lg max-w-md">
               Reach out for full-time roles, consulting, or collaboration on data and AI systems.
             </p>

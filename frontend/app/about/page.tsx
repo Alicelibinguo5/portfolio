@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Download, ArrowRight } from 'lucide-react'
+import SplitHeading from '@/components/SplitHeading'
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
@@ -50,8 +51,7 @@ export default function About() {
     <section className="space-y-12 md:space-y-16">
       <div className="grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-start">
         <div className="space-y-6 animate-fade-up">
-          <p className="eyebrow">Background</p>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-semibold text-cobalt">About</h1>
+          <SplitHeading as="h1" label="About" phrase="this human" />
           <div className="text-cobalt/80 space-y-4 text-lg max-w-2xl leading-relaxed">
             <p>
               I&apos;m a Senior Software Engineer (Data) who builds the infrastructure
@@ -100,8 +100,7 @@ export default function About() {
       </div>
 
       <article className="card">
-        <p className="eyebrow mb-4">Experience</p>
-        <h2 className="font-display text-2xl font-semibold text-cobalt mb-6">Where I&apos;ve worked</h2>
+        <SplitHeading label="Where I've worked" phrase="the long version" className="mb-6" />
         <ol className="space-y-6 border-l border-line/70 pl-6">
           {experience.map((job) => (
             <li key={job.company} className="relative">
@@ -119,8 +118,7 @@ export default function About() {
 
       <div className="grid lg:grid-cols-[1fr,0.95fr] gap-8">
         <article className="card">
-          <p className="eyebrow mb-4">Technical Range</p>
-          <h2 className="font-display text-2xl font-semibold text-cobalt mb-4">Technologies</h2>
+          <SplitHeading label="Technologies" phrase="tools I reach for" className="mb-4" />
           <p className="text-cobalt/80 mb-5 text-lg">
             The tools I use most for data platforms and AI data infrastructure:
           </p>
@@ -136,8 +134,7 @@ export default function About() {
         </article>
 
         <article className="card">
-          <p className="eyebrow mb-4">Resume</p>
-          <h2 className="font-display text-2xl font-semibold text-cobalt">Download Latest CV</h2>
+          <SplitHeading label="Resume" phrase="on the page" />
           <p className="text-cobalt/80 mt-2 text-lg">
             Open a PDF copy of my latest resume.
           </p>

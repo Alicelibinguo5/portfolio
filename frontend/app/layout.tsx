@@ -3,6 +3,7 @@ import { Noto_Serif_SC, Playfair_Display, Source_Sans_3 } from 'next/font/google
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 import { LayoutClient } from './LayoutClient'
+import DepthEffects from '@/components/DepthEffects'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -103,6 +104,7 @@ export default function RootLayout({
       </head>
       <body>
         <LayoutClient>{children}</LayoutClient>
+        <DepthEffects />
         <Analytics />
       </body>
     </html>

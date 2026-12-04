@@ -375,3 +375,151 @@ body {
     opacity: 1;
   }
 }
+
+/* ---------- Depth: layered hero ---------- */
+.hero-art {
+  --mx: 0;
+  --my: 0;
+  --sy: 0;
+}
+
+.depth-layer {
+  position: absolute;
+  transform: translate3d(
+    calc(var(--mx) * var(--d, 1) * 16px),
+    calc(var(--my) * var(--d, 1) * 10px - var(--sy) * var(--d, 1) * 0.09px),
+    0
+  );
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* doodles draw themselves in, one stroke at a time */
+.doodle path,
+.doodle circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: doodle-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 1s) forwards;
+}
+
+.doodle-pop {
+  opacity: 0;
+  transform: scale(0.85);
+  transform-origin: 50% 50%;
+  animation: doodle-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.1s) forwards;
+}
+
+@keyframes doodle-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes doodle-pop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Two-line headings ---------- */
+.split-heading {
+  font-family: var(--font-playfair), Georgia, serif;
+  color: #0048AC;
+  line-height: 1.05;
+}
+
+.split-label {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+  letter-spacing: -0.01em;
+}
+
+.split-phrase {
+  display: block;
+  margin-top: 0.2em;
+  padding-left: 1.4em;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  color: #AB4200;
+}
+
+.split-heading--page .split-label {
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+
+.split-heading--page .split-phrase {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+/* ---------- Tilt cards ---------- */
+.tilt-scene {
+  perspective: 1200px;
+}
+
+[data-tilt] {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+[data-tilt].is-tilting {
+  transition-property: rotate, transform, box-shadow;
+  transition-duration: 0.15s, 0.5s, 0.5s;
+  box-shadow: 0 25px 50px -12px rgba(2, 14, 28, 0.18);
+}
+
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.55), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-tilt].is-tilting::after {
+  opacity: 1;
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: perspective(800px) rotateX(24deg) translateY(28px);
+}
+
+[data-reveal] {
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* career-path logos spin like a coin on hover */
+.path-list svg {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.path-list li:hover svg {
+  transform: rotateY(360deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-layer {
+    transform: none;
+    transition: none;
+  }
+
+  .doodle path,
+  .doodle circle {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .doodle-pop {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
