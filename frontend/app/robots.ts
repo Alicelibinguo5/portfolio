@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 export const dynamic = 'force-static'
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://libinguo.com'
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.libinguo.com'
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 function fullUrl(path: string): string {

@@ -27,7 +27,7 @@ const notoSerifSC = Noto_Serif_SC({
   display: 'swap',
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://libinguo.com'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.libinguo.com'
 
 export const metadata: Metadata = {
   title: {
