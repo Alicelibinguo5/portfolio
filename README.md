@@ -2,7 +2,7 @@
 
 **[Libin Guo's Portfolio](https://libinguo.vercel.app/)**
 
-Personal portfolio with Home, Projects (GitHub), Blog (Postgres), About, and Contact.
+Personal portfolio with Home, Projects (GitHub), Blog (Postgres), and Contact.
 
 ## Preview
 

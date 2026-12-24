@@ -95,11 +95,7 @@ export default function Home() {
             platforms.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/about" className="btn-primary inline-flex items-center gap-2">
-              About me
-              <ArrowRight strokeWidth={1.5} size={18} />
-            </Link>
-            <Link href="/projects" className="btn-secondary inline-flex items-center gap-2">
+            <Link href="/projects" className="btn-primary inline-flex items-center gap-2">
               See projects
               <ArrowRight strokeWidth={1.5} size={18} />
             </Link>

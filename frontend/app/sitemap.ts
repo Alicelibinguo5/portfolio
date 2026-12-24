@@ -14,7 +14,6 @@ function url(path: string): string {
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: url(''), lastModified: new Date(), changeFrequency: 'monthly', priority: 1 },
-    { url: url('/about'), lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: url('/contact'), lastModified: new Date(), changeFrequency: 'yearly', priority: 0.9 },
     { url: url('/projects'), lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: url('/blog'), lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
